@@ -24,7 +24,18 @@ async function showSearched() {
     const { results: shows } = await fetchSearchData('search/tv',searchVal);
     results = shows.filter(show=>show.name.toLowerCase().includes(searchVal.toLowerCase()));
   }
-  displayCards(results,currLoc)
+  if(results.length === 0){
+    if(currLoc === "/movies.html"){
+      displayMovies();
+    }
+    else{
+      displayShows();
+    }
+    return;
+  }
+  else{
+  displayCards(results,currLoc);
+  }
 }
 
 async function fetchSearchData(endpoint,searchVal) {
@@ -95,7 +106,7 @@ function displayCards(items, currLoc) {
       // div.classList.add('card','show-card','m-2');
       div.innerHTML = `
                 <div class="card show-card">
-                  <a href="Movie_details.html?id=${show.id}"
+                  <a href="tv_details.html?id=${show.id}"
                     ><img
                       src="https://image.tmdb.org/t/p/w500${show.poster_path}"
                       style="height: 50vh"
@@ -319,7 +330,7 @@ async function displayShowDetails() {
     </div>
 
 `;
-  document.querySelector('#movie_container').appendChild(div);
+  document.querySelector('#show_container').appendChild(div);
 }
 
 //show backdrop path
@@ -355,7 +366,7 @@ async function displayShows() {
     // div.classList.add('card','show-card','m-2');
     div.innerHTML = `
                 <div class="card show-card">
-                  <a href="Movie_details.html?id=${show.id}"
+                  <a href="tv_details.html?id=${show.id}"
                     ><img
                       src="https://image.tmdb.org/t/p/w500${show.poster_path}"
                       style="height: 50vh"
